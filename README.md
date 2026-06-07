@@ -8,6 +8,12 @@ Most agent workflows hide sub-agents behind a single chat thread. cursor-teams m
 
 **Orchestration in one session.** You only talk to the leader. The leader delegates via MCP tools, chooses how teammates collaborate, and synthesizes results back to you. Two coordination modes are built in:
 
+## Disclaimer
+
+- **Not affiliated with Anysphere or Cursor.** cursor-teams is an independent open-source project.
+- **Teammates require `@cursor/sdk`, a Cursor User API Key, and acceptance of [Cursor's Terms of Service](https://cursor.com/terms).** This repo orchestrates agents; it does not replace Cursor's authentication or billing.
+- **The MIT license applies to cursor-teams source code only**, not to `@cursor/sdk` or Cursor's hosted services.
+
 | Mode | When to use | What you see |
 | --- | --- | --- |
 | **Waterfall** (default) | Serial handoffs — research → design → implement → review. Each step depends on the last. | Teammates work one after another; only the leader routes messages. Panes show each specialist's progress as they take their turn. |
@@ -57,7 +63,7 @@ Tune with `CURSOR_TEAMS_SEPARATE_DIRECTION` (default `right`) and `CURSOR_TEAMS_
 ### 1. Install cursor-teams
 
 ```bash
-git clone https://github.com/<you>/cursor-teams.git
+git clone https://github.com/alexbeeson/cursor-teams.git
 cd cursor-teams
 npm install && npm run build
 npm link                    # puts `cursor-teams` on your PATH
@@ -300,7 +306,7 @@ cd their-project && cursor-teams init
 **Option B — clone and link:**
 
 ```bash
-git clone https://github.com/<you>/cursor-teams.git
+git clone https://github.com/alexbeeson/cursor-teams.git
 cd cursor-teams && npm install && npm run build && npm link
 export CURSOR_API_KEY="crsr_..."
 cursor-agent login

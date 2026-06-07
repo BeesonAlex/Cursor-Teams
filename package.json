@@ -28,6 +28,15 @@
     "orchestration"
   ],
   "license": "MIT",
+  "author": "Alex Beeson",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alexbeeson/cursor-teams.git"
+  },
+  "homepage": "https://github.com/alexbeeson/cursor-teams#readme",
+  "bugs": {
+    "url": "https://github.com/alexbeeson/cursor-teams/issues"
+  },
   "dependencies": {
     "@cursor/sdk": "^1.0.16",
     "@modelcontextprotocol/sdk": "^1.29.0",
