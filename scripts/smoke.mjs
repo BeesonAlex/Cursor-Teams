@@ -53,17 +53,9 @@ console.log("✓ socket round-trip");
 
 // --- Optional live SDK test ---
 if (process.env.CURSOR_API_KEY) {
-  process.env.CURSOR_TEAMS_SESSION = "smoke-test";
-  const { spawn } = await import("node:child_process");
-  const { fileURLToPath } = await import("node:url");
-  const { dirname, join: pathJoin } = await import("node:path");
-
-  const root = pathJoin(dirname(fileURLToPath(import.meta.url)), "..");
-  const cli = pathJoin(root, "dist", "cli.js");
-
-  // Import manager directly via dynamic import of built modules won't work (bundled).
-  // Use inline test via subprocess MCP JSON-RPC is heavy; skip if no key.
-  console.log("✓ CURSOR_API_KEY set — live spawn test skipped (run manually via cursor-agent)");
+  console.log(
+    "✓ CURSOR_API_KEY set — live SDK spawn not automated in smoke/CI (verify manually via cursor-agent)",
+  );
 } else {
   console.log("○ CURSOR_API_KEY not set — skipping live SDK spawn test");
 }
